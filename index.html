@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="مساحة فادي - منصة مقالات وتحليلات رياضية ومعرفية شاملة بقلم فادي الحربي">
+<title>مساحة فادي | مقالات وتحليلات شاملة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --ink: #0f172a;
+  --muted: #64748b;
+  --brand: #0ea5a4;
+  --brand-dark: #0f766e;
+  --navy: #0b132b;
+  --border: #e2e8f0;
+  --radius: 18px;
+  --shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+}
+body.dark-mode {
+  --bg: #070d1a;
+  --surface: #111827;
+  --surface-2: #1f2937;
+  --ink: #f1f5f9;
+  --muted: #94a3b8;
+  --brand: #14b8a6;
+  --brand-dark: #0d9488;
+  --navy: #030712;
+  --border: #273549;
+  --shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+body { background: var(--bg); color: var(--ink); line-height: 1.85; padding-bottom: 76px; transition: .25s; }
+
+/* شريط التقدم */
+.progress-bar { position: fixed; top: 0; right: 0; height: 3px; width: 0; background: linear-gradient(90deg, var(--brand), #38bdf8); z-index: 2000; }
+
+/* الهيدر الزجاجي */
+header {
+  position: sticky; top: 0; z-index: 1000;
+  background: color-mix(in srgb, var(--navy) 92%, transparent);
+  backdrop-filter: blur(12px);
+  color: #fff; padding: 0.9rem 5%;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.logo { color: #fff; text-decoration: none; font-size: 1.5rem; font-weight: 800; cursor: pointer; }
+.logo span { color: var(--brand); }
+nav { display: flex; gap: .4rem; flex-wrap: wrap; align-items: center; }
+nav button {
+  background: transparent; color: #cbd5e1; border: 0; cursor: pointer;
+  padding: .48rem .9rem; border-radius: 999px; font-weight: 700; font-size: .9rem; transition: .2s;
+}
+nav button:hover, nav button.active { background: rgba(20,184,166,.18); color: #5eead4; }
+.theme-btn { background: var(--brand) !important; color: #fff !important; }
+.lang-btn { background: rgba(255,255,255,.12) !important; color: #fff !important; border: 1px solid rgba(255,255,255,.2) !important; }
+
+/* شريط البحث والفلاتر */
+.toolbar {
+  max-width: 1220px; margin: 1.5rem auto 0; padding: 0 1.2rem;
+  display: flex; gap: .75rem; flex-wrap: wrap; align-items: center; justify-content: space-between;
+}
+.search-box {
+  flex: 1 1 260px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 999px; padding: .55rem 1.1rem; display: flex; align-items: center; gap: .5rem;
+}
+.search-box input { width: 100%; border: 0; background: transparent; color: var(--ink); outline: none; font-size: .95rem; }
+.filters { display: flex; gap: .45rem; flex-wrap: wrap; }
+.chip {
+  background: var(--surface); color: var(--muted); border: 1px solid var(--border);
+  padding: .42rem .9rem; border-radius: 999px; font-size: .85rem; font-weight: 700; cursor: pointer;
+}
+.chip.active, .chip:hover { background: var(--brand); color: #fff; border-color: var(--brand); }
+
+/* التخطيط */
+.container { max-width: 1220px; margin: 1.4rem auto 2.5rem; padding: 0 1.2rem; display: grid; grid-template-columns: 2.7fr 1fr; gap: 1.8rem; }
+@media (max-width: 960px) { .container { grid-template-columns: 1fr; } nav { display: none; } }
+
+.page-section { display: none; }
+.page-section.active { display: block; animation: fade .25s ease; }
+@keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+/* بطاقة المقال الرئيسية البارزة */
+.featured {
+  background: linear-gradient(135deg, var(--navy), #162447 55%, var(--brand-dark));
+  color: #fff; border-radius: 24px; padding: 2.2rem; margin-bottom: 1.6rem; box-shadow: var(--shadow);
+}
+.featured h1 { font-size: 1.85rem; line-height: 1.4; margin: .6rem 0 .8rem; color: #fff; }
+.featured p { color: #e2e8f0; margin-bottom: 1.2rem; }
+
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 1.8rem; margin-bottom: 1.3rem; box-shadow: var(--shadow);
+}
+.badge {
+  display: inline-block; background: rgba(20,184,166,.14); color: var(--brand);
+  padding: .25rem .8rem; border-radius: 999px; font-size: .8rem; font-weight: 800;
+}
+h1, h2, h3 { color: var(--ink); }
+.card h1 { font-size: 1.55rem; margin: .5rem 0 .7rem; line-height: 1.45; }
+.card h2 { font-size: 1.2rem; margin: 1.3rem 0 .5rem; padding-inline-start: .7rem; border-inline-start: 3px solid var(--brand); }
+.meta { display: flex; gap: 1.2rem; flex-wrap: wrap; color: var(--muted); font-size: .86rem; margin-bottom: 1rem; padding-bottom: .8rem; border-bottom: 1px solid var(--border); }
+ul.styled-list { list-style: none; margin: .8rem 0; }
+ul.styled-list li { position: relative; padding-inline-start: 1.3rem; margin-bottom: .5rem; }
+ul.styled-list li::before { content: "•"; color: var(--brand); position: absolute; inset-inline-start: 0; font-weight: 900; }
+
+/* شبكة الأرشيف */
+.grid-archive { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 1rem; margin-top: 1rem; }
+.archive-card {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 16px;
+  padding: 1.2rem; display: flex; flex-direction: column; justify-content: space-between; gap: .8rem;
+}
+.archive-card h3 { font-size: 1.02rem; line-height: 1.5; }
+.archive-card p { font-size: .88rem; color: var(--muted); }
+
+.btn {
+  background: var(--brand); color: #fff; border: 0; border-radius: 10px;
+  padding: .55rem 1.15rem; font-weight: 700; font-size: .9rem; cursor: pointer; transition: .2s;
+}
+.btn:hover { background: var(--brand-dark); }
+.btn-ghost { background: transparent; color: var(--ink); border: 1px solid var(--border); }
+
+/* قوالب المقالات */
+pre.tpl {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
+  padding: 1rem; overflow-x: auto; font-size: .82rem; direction: ltr; text-align: left; margin-top: .6rem;
+}
+
+/* الشريط الجانبي */
+.widget { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.4rem; margin-bottom: 1.3rem; box-shadow: var(--shadow); }
+.avatar { width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(135deg, var(--brand), var(--navy)); color: #fff; display: grid; place-items: center; font-size: 1.6rem; font-weight: 800; margin: 0 auto .6rem; }
+
+/* نافذة القراءة المريحة */
+.reader-backdrop {
+  position: fixed; inset: 0; background: rgba(2,6,23,.72); backdrop-filter: blur(5px);
+  display: none; place-items: center; z-index: 3000; padding: 1rem;
+}
+.reader-backdrop.open { display: grid; }
+.reader-box {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
+  max-width: 780px; width: 100%; max-height: 86vh; overflow-y: auto; padding: 2rem; position: relative;
+}
+.reader-top { display: flex; justify-content: space-between; gap: .6rem; margin-bottom: 1rem; position: sticky; top: 0; background: var(--surface); padding-bottom: .6rem; border-bottom: 1px solid var(--border); }
+
+/* قائمة الجوال السفلية */
+.mobile-nav {
+  display: none; position: fixed; bottom: 0; inset-inline: 0; z-index: 1500;
+  background: var(--navy); border-top: 1px solid rgba(255,255,255,.1); padding: .45rem .5rem; justify-content: space-around;
+}
+.mobile-nav button { background: transparent; border: 0; color: #cbd5e1; font-size: .78rem; font-weight: 700; cursor: pointer; }
+@media (max-width: 960px) { .mobile-nav { display: flex; } }
+
+footer { background: var(--navy); color: #94a3b8; text-align: center; padding: 2rem 5%; }
+</style>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3304160640717688" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+
+<header>
+  <a class="logo" onclick="navigate('home')" data-i18n="brand">مساحة <span>فادي</span></a>
+  <nav>
+    <button class="active" onclick="navigate('home', this)">الرئيسية</button>
+    <button onclick="navigate('articles', this)">المقالات</button>
+    <button onclick="navigate('templates', this)">قوالب المقالات</button>
+    <button onclick="navigate('about', this)">من نحن</button>
+    <button onclick="navigate('privacy', this)">الخصوصية</button>
+    <button onclick="navigate('contact', this)">اتصل بنا</button>
+    <button class="lang-btn" id="langBtn" onclick="toggleLang()">EN</button>
+    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()">ليلي / نهاري</button>
+  </nav>
+</header>
+
+<div class="toolbar">
+  <div class="search-box">
+    <span>🔎</span>
+    <input id="searchInput" type="search" placeholder="ابحث عن مقال أو لاعب أو بطولة..." oninput="applyFilters()">
+  </div>
+  <div class="filters" id="categoryFilters">
+    <button class="chip active" data-cat="all" data-ar="الكل" data-en="All" onclick="setCategory('all', this)">الكل</button>
+    <button class="chip" data-cat="ترند" data-ar="ترند الملاعب" data-en="Trends" onclick="setCategory('ترند', this)">ترند الملاعب</button>
+    <button class="chip" data-cat="روشن" data-ar="دوري روشن" data-en="Saudi Pro League" onclick="setCategory('روشن', this)">دوري روشن</button>
+    <button class="chip" data-cat="تحليل" data-ar="تحليلات" data-en="Analysis" onclick="setCategory('تحليل', this)">تحليلات</button>
+    <button class="chip" data-cat="ألعاب" data-ar="الألعاب والتقنية" data-en="Gaming & Tech" onclick="setCategory('ألعاب', this)">الألعاب والتقنية</button>
+  </div>
+</div>
+
+<div class="container">
+  <main>
+    <!-- الرئيسية -->
+    <section id="home" class="page-section active">
+      <div class="featured">
+        <span class="badge" style="background:rgba(255,255,255,.18);color:#fff;" data-i18n="featuredBadge">الأحدث • 25 ديسمبر 2026</span>
+        <h1 data-i18n="featuredTitle">«النقاط الحمراء الصغيرة» تحت عدسة جيمس ويب: هل اقتربنا من حل لغز الثقوب السوداء العملاقة؟</h1>
+        <p data-i18n="featuredDesc">جولة عالمية خارج كرة القدم: رصد كوني مبكر، صور تلسكوب رومان، فوياجر 1، وأمن الكم في ختام 2026.</p>
+        <button class="btn" data-i18n="openReader" onclick="openReader('article-t53')">افتح في وضع القراءة</button>
+      </div>
+
+      <div id="articlesStream">
+        <!-- 6 مقالات ترند عالمية جديدة (خارج كرة القدم) -->
+        <article id="article-t53" class="card" data-cat="ألعاب تحليل">
+          <span class="badge">الفضاء • ديسمبر 2026</span>
+          <h1>«النقاط الحمراء الصغيرة» تحت عدسة جيمس ويب: هل اقتربنا من حل لغز الثقوب السوداء العملاقة؟</h1>
+          <div class="meta"><span>الكاتب: <strong>فادي الحربي</strong></span><span>4 دقائق</span></div>
+          <p>أكد علماء الفلك رصد أبعد «نقطة حمراء صغيرة» (CW-LRD-z10) عبر تلسكوب جيمس ويب الفضائي، مقدّمين لمحة نادرة عن الكون عندما كان عمره بين 400 و500 مليون سنة فقط.</p>
+          <ul class="styled-list">
+            <li><strong>أصل العمالقة:</strong> يُرجّح أن تمثل هذه الأجرام مرحلة مبكرة في نشأة الثقوب السوداء فائقة الكتلة.</li>
+            <li><strong>قيمة الطيف الضوئي:</strong> تشابه طيفها مع رصودات سابقة عزز فهم العلماء لسرعة نموها المبكر.</li>
+          </ul>
+        </article>
+
+        <article id="article-t52" class="card" data-cat="ألعاب">
+          <span class="badge">رصد كوني • ديسمبر 2026</span>
+          <h1>أول 7 صور من تلسكوب رومان: خرائط غير مسبوقة لقلب المجرة وسديم كارينا</h1>
+          <div class="meta"><span>الكاتب: <strong>فادي الحربي</strong></span><span>4 دقائق</span></div>
+          <p>أطلقت وكالة ناسا أول سبع صور افتتاحية لتلسكوب نانسي غريس رومان الفضائي في ديسمبر 2026، فاتحةً زاوية أوسع لرؤية البنى الكونية الكبرى.</p>
+          <ul class="styled-list">
+            <li><strong>قلب درب التبانة:</strong> مشاهد تضم مئات الملايين من النجوم المحتشدة قرب الثقب الأسود المركزي.</li>
+            <li><strong>تفاصيل فائقة:</strong> لوحات بمليارات البكسلات لسديم كارينا وسحابة ماجلان الكبرى.</li>
+          </ul>
+        </article>
+
+        <article id="article-t51" class="card" data-cat="ألعاب تحليل">
+          <span class="badge">استكشاف الفضاء • 2026</span>
+          <h1>فوياجر 1 تبلغ يوماً ضوئياً كاملاً: ماذا تعني أرقام 2026 في سجل ناسا؟</h1>
+          <div class="meta"><span>الكاتب: <strong>فادي الحربي</strong></span><span>4 دقائق</span></div>
+          <p>سجّل مسبار فوياجر 1 محطة تاريخية ببلوغه مسافة يوم ضوئي واحد عن الأرض بعد أكثر من 49 عاماً من الرحلة المتواصلة، بالتوازي مع زخم بعثات القمر والمريخ خلال 2026.</p>
+          <ul class="styled-list">
+            <li><strong>مقياس المسافة:</strong> نحو 16.1 مليار ميل (قرابة 25.9 مليار كيلومتر).</li>
+            <li><strong>استمرارية البعثات:</strong> توسع نقاشات البنية التحتية القمرية وبعثات الرصد العميق.</li>
+          </ul>
+        </article>
+
+        <article id="article-t50" class="card" data-cat="ألعاب تحليل">
+          <span class="badge">تقنية الكم • ديسمبر 2026</span>
+          <h1>الأمن السيبراني في عصر الكم: أبرز 5 تحولات شغلت القطاع في 2026</h1>
+          <div class="meta"><span>الكاتب: <strong>فادي الحربي</strong></span><span>4 دقائق</span></div>
+          <p>تصدّر التشفير ما بعد الكم وتطورات المعالجات الكمومية اهتمامات الباحثين في 2026، مع تسارع الدعوات الحكومية والصناعية للاستعداد مبكراً.</p>
+          <ul class="styled-list">
+            <li><strong>جاهزية التشفير:</strong> تسريع اختبارات حماية البيانات الحساسة قبل نضج القدرات الحسابية الجديدة.</li>
+            <li><strong>تقاطع الذكاء والفيزياء:</strong> تجارب أوسع لدمج النماذج الحاسوبية مع المحاكاة الكمومية.</li>
+          </ul>
+        </article>
+
+        <article id="article-t49" class="card" data-cat="تحليل">
+          <span class="badge">سلوك المستهلك • ديسمبر 2026</span>
+          <h1>لماذا يعود الجيل الجديد إلى حنين العقد الماضي وتفكيك التقنية بالذكاء الاصطناعي؟</h1>
+          <div class="meta"><span>الكاتب: <strong>فادي الحربي</strong></span><span>4 دقائق</span></div>
+          <p>رصدت تقارير اتجاهات ديسمبر 2026 ظاهرة مزدوجة: صعود حنين العقد الماضي عبر المنصات، وتزايد رغبة المستخدمين في فهم أجهزتهم وتخصيصها عبر أدوات التفكيك الذكية.</p>
+          <ul class="styled-list">
+            <li><strong>إعادة اكتشاف الماضي:</strong> مقاطع وبرامج العقد السابق تعود بقوة في خلاصات الفيديو القصير.</li>
+            <li><strong>استعادة الملكية:</strong> اهتمام أكبر بالشفافية والخبراء الحقيقيين خلف الكواليس مقابل الإعلانات التقليدية.</li>
+          </ul>
+        </article>
+
+        <article id="article-t48" class="card" data-cat="تحليل">
+          <span class="badge">ترند المنصات • ديسمبر 2026</span>
+          <h1>ملخصات نهاية السنة و«بلوم سكرولينغ»: كيف تغيّرت خوارزميات المحتوى القصير؟</h1>
+          <div class="meta"><span>الكاتب: <strong>فادي الحربي</strong></span><span>3 دقائق</span></div>
+          <p>مع إغلاق 2026، تتقاطع قوائم الحصاد السنوي مع صيغ بصرية تركز على السرد السريع والبحث المباشر داخل المنصات الاجتماعية.</p>
+          <ul class="styled-list">
+            <li><strong>نوافذ قصيرة:</strong> الترندات الفردية تبلغ ذروتها سريعاً وتحتاج زاوية أصلية لا مجرد تقليد.</li>
+            <li><strong>قيمة الحفظ:</strong> القوائم المقارنة والملخصات الرقمية تحصد إعادة مشاهدة أعلى من المقاطع العابرة.</li>
+          </ul>
+        </article>
+
+        <!-- 10 مقالات ترند ورائجة سابقة -->
+        <article id="article-t47" class="card" data-cat="ترند روشن تحليل">
+          <span class="badge">ترند روشن • 23 ديسمبر 2026</span>
+          <h1>صراع القمة في دوري روشن 2026–27: الهلال في الصدارة والنصر يترقب قبل الكلاسيكو</h1>
+          <div class="meta"><span>الكاتب: <strong>فادي الحربي</strong></span><span>4 دقائق</span></div>
+          <p>تشهد قمة الدوري السعودي للمحترفين 2026–27 منافسة محتدمة مع تقدم الهلال برصيد 43 نقطة من 16 مباراة متفوقاً على النصر صاحب الـ40 نقطة، بينما يواصل القادسية والأهلي والاتحاد الضغط على المربع الذهبي.</p>
+          <ul class="styled-list">
+            <li><strong>غزارة تهديفية:</strong> الهلال يملك أقوى خط هجوم (45 هدفاً) والقادسية يلاحقه (42 هدفاً).</li>
+            <li><strong>اختبار الأول بارك:</strong> المواجهة المرتقبة بين النصر والهلال في 1 يناير 2027 قد تعيد رسم ملامح الصدارة.</li>
+          </ul>
+        </article>
+
+        <article id="article-t46" class="card" data-cat="ترند روشن">
+          <span class="badge">دوري روشن • 23 ديسمبر 2026</span>
+          <h1>مفاجآت الجولة 16: الدرعية يكتسح الخليج بخماسية والقادسية يثبت أقدامه في الثالث</h1>
+          <div class="meta"><span>الكاتب: <strong>فادي الحربي</strong></span><span>3 دقائق</span></div>
+          <p>لم تقتصر إثارة الجولة السادسة عشرة من دوري روشن على فرق الصدارة؛ إذ لفت الدرعية الأنظار بفوزه الكبير 5-1 على الخليج، بينما واصل القادسية عروضه القوية ليحجز المركز الثالث بـ37 نقطة.</p>
+        </article>
+
+        <article id="article-t45" class="card" data-cat="ترند">
+          <span class="badge">ترند الملاعب • ديسمبر 2026</span>
+          <h1>أوروبا في نهاية 2026: برشلونة يعزز الصدارة وهالاند يبقي السيتي في سباق اللقب</h1>
+          <div class="meta"><span>الكاتب: <strong>فادي الحربي</strong></span><span>4 دقائق</span></div>
+          <p>تشتعل المنافسة الأوروبية في ختام العام مع تعزيز برشلونة لصدارته في الدوري الإسباني، وعبور ليفربول لتوتنهام، وتألق إرلينغ هالاند في ملاحقة مانشستر سيتي لأرسنال.</p>
+        </article>
+
+        <article id="article-t44" class="card" data-cat="ترند تحليل">
+          <span class="badge">إعلام رياضي • ديسمبر 2026</span>
+          <h1>أكبر قصص الإعلام الرياضي في 2026: من صفقات البث إلى توسع الدوريات</h1>
+          <div class="meta"><span>الكاتب: <strong>فادي الحربي</strong></span><span>4 دقائق</span></div>
+          <p>أظهر عام 2026 أن القيمة التجارية للرياضة لم تعد تقاس بالحضور داخل الملعب فقط، بل بحجم المشاهدات الرقمية والصفقات الكبرى مثل توسع NBA بقيمة 10.5 مليار دولار المعلن لموسم 2029–30.</p>
+        </article>
+
+        <article id="article-t43" class="card" data-cat="ألعاب">
+          <span class="badge">ترند الألعاب • ديسمبر 2026</span>
+          <h1>إطلاقات ديسمبر 2026 الكبرى: Path of Exile 2 وSilver Palace يشعلان مجتمع الـ RPG</h1>
+          <div class="meta"><span>الكاتب: <strong>فادي الحربي</strong></span><span>4 دقائق</span></div>
+          <p>حظي عشاق ألعاب الأكشن وتقمص الأدوار بجرعة دسمة في ديسمبر 2026 مع وصول Path of Exile 2 وSilver Palace، إلى جانب عودة عناوين كلاسيكية وتوسعات موجهة لـ PC وPS5 وSwitch 2.</p>
+          <ul class="styled-list">
+            <li><strong>تنوع التجارب:</strong> مزيج بين عوالم الفانتازيا المظلمة والمدن المستوحاة من الطابع الفيكتوري.</li>
+            <li><strong>حركة الكونسول:</strong> دعم متصاعد لنسخ Nintendo Switch 2 في نهاية العام.</li>
+          </ul>
+        </article>
+
+        <article id="article-t42" class="card" data-cat="ألعاب">
+          <span class="badge">ألعاب الكلاسيكيات • ديسمبر 2026</span>
+          <h1>حنين اللاعبين في ديسمبر 2026: ريميكات وتحديثات تعيد Rayman وThief للواجهة</h1>
+          <div class="meta"><span>الكاتب: <strong>فادي الحربي</strong></span><span>3 دقائق</span></div>
+          <p>تتصدر النسخ المطورة وإصدارات الريميك أحاديث اللاعبين هذا الشهر، مع عودة Rayman Legends Retold وThief: The Dark Project Remastered وDragon Quest Monsters: The Withered World.</p>
+        </article>
+
+        <article id="article-t41" class="card" data-cat="ألعاب">
+          <span class="badge">ذكاء اصطناعي • ديسمبر 2026</span>
+          <h1>سباق النماذج في ديسمبر 2026: Claude 5.6 وGemini Helium وGPT-6.3 Astra</h1>
+          <div class="meta"><span>الكاتب: <strong>فادي الحربي</strong></span><span>4 دقائق</span></div>
+          <p>شهدت نهاية 2026 تسارعاً غير مسبوق في أدوات الذكاء الاصطناعي، بدءاً من إطلاق Anthropic لنموذجي Claude Opus 5.6 وSonnet 5.6، مروراً بـ Gemini Helium السريع، وصولاً إلى قدرات الوسائط المتعددة في GPT-6.3 Astra.</p>
+        </article>
+
+        <article id="article-t40" class="card" data-cat="ألعاب تحليل">
+          <span class="badge">تقنية وصوت • ديسمبر 2026</span>
+          <h1>الكاميرا أصبحت عين المساعد الذكي: كيف تغيّر الرؤية الحية تجربة البحث اليومية؟</h1>
+          <div class="meta"><span>الكاتب: <strong>فادي الحربي</strong></span><span>3 دقائق</span></div>
+          <p>الانتقال من النصوص إلى البث المباشر عبر الكاميرا — كما يظهر في تحديثات الصوت والفيديو الفورية — جعل الاستفسارات أطول وأكثر دقة مقارنة بالبحث التقليدي.</p>
+        </article>
+
+        <article id="article-t39" class="card" data-cat="ألعاب تحليل">
+          <span class="badge">ترند التقنية • 2026</span>
+          <h1>الوكلاء الذكيون (Agentic AI): لماذا تحوّل المساعد الرقمي من دردشة إلى تنفيذ؟</h1>
+          <div class="meta"><span>الكاتب: <strong>فادي الحربي</strong></span><span>4 دقائق</span></div>
+          <p>برزت الوكلاء الذكية كأحد أبرز اتجاهات 2026 التقنية مع توسع منظومات مثل OpenClaw وتزايد الاعتماد على أدوات تعمل باستمرار لقراءة البيانات ومقارنة الخيارات نيابة عن المستخدم.</p>
+        </article>
+
+        <article id="article-t38" class="card" data-cat="تحليل">
+          <span class="badge">تحليل الموسم • ديسمبر 2026</span>
+          <h1>قاع الجدول في دوري روشن: كيف تتغير حسابات البقاء قبل جولات الحسم؟</h1>
+          <div class="meta"><span>الكاتب: <strong>فادي الحربي</strong></span><span>3 دقائق</span></div>
+          <p>في ظل تقارب النقاط بين التعاون (12) والفتح (9) وأبها (5) بعد 16 جولة، تصبح المواجهات المباشرة وتقليل الأخطاء الدفاعية هي الطريق الأسرع لتفادي الهبوط.</p>
+        </article>
+
+        <!-- المقال السابق -->
+        <article id="article-t37" class="card" data-cat="ترند روشن تحليل">
+          <span class="badge">ترند روشن • 20 ديسمبر 2026</span>
+          <h1>حسابات الجولة بعد منتصف الموسم: كيف تُحسم النقاط الصغيرة في دوري روشن؟</h1>
+          <div class="meta"><span>الكاتب: <strong>فادي الحربي</strong></span><span>4 دقائق</span></div>
+          <p>مع دخول الموسم مراحله الأكثر حساسية في ديسمبر 2026، لم تعد المواجهات الكبرى وحدها هي التي تحدد شكل الترتيب؛ بل أصبحت المباريات المتقاربة وتفاصيل الدقائق الأخيرة هي الفارق الحقيقي بين فرق القمة وفرق الوسط.</p>
+          <ul class="styled-list">
+            <li><strong>إدارة الإيقاع:</strong> الفرق التي تحافظ على هدوئها بعد التقدم أو التعادل تتجنب أخطاء المرتدات.</li>
+            <li><strong>قيمة البدلاء:</strong> عمق القائمة يظهر بوضوح في ضغط المباريات المتتالية والغيابات.</li>
+            <li><strong>الاستقرار الذهني:</strong> التركيز في الكرات الثابتة يختصر كثيراً من الجهد الفني.</li>
+          </ul>
+        </article>
+
+        <!-- 15 مقال جديد ومتنوع وترند -->
+        <article id="article-t36" class="card" data-cat="ترند روشن تحليل">
+          <span class="badge">ترند روشن • 18 ديسمبر 2026</span>
+          <h1>قمة الهروب من القاع في بريدة: التعاون يراهن على حمدالله أمام الفيصلي</h1>
+          <div class="meta"><span>الكاتب: <strong>فادي الحربي</strong></span><span>4 دقائق</span></div>
+          <p>تتجه أنظار جماهير بريدة إلى مدينة الملك عبدالله الرياضية في الجولة 16 من دوري روشن السعودي، حيث يدخل التعاون المواجهة برصيد 9 نقاط في المركز السادس عشر باحثاً عن فوزه الثاني، بينما يسعى الفيصلي صاحب المركز الثالث عشر بـ14 نقطة لتأمين منطقته.</p>
+          <ul class="styled-list">
+            <li><strong>مفاجأة تكتيكية:</strong> اعتماد المدرب فلادان راشوفيتش على خطة 4-3-3 بثلاثي هجومي يقوده عبدالرزاق حمدالله والكويكبي والبحراوي.</li>
+            <li><strong>خطورة الضيوف:</strong> يعتمد الفيصلي على سرعة كريستيان باسوجوج وألكسندر ميندي وعبدالعزيز البيشي في التحولات السريعة.</li>
+          </ul>
+        </article>
+
+        <article id="article-t35" class="card" data-cat="ترند روشن">
+          <span class="badge">دوري روشن • 18 ديسمبر 2026</span>
+          <h1>ثنائية النصيري تحسم ديربي الرياض للاتحاد والهلال يعبر أبها بهدف نظيف</h1>
+          <div class="meta"><span>الكاتب: <strong>فادي الحربي</strong></span><span>3 دقائق</span></div>
+          <p>واصل الاتحاد مطاردة الصدارة بعد فوزه المستحق خارج أرضه على الرياض بنتيجة 2-0 في الجولة 16، بفضل تألق المهاجم المغربي يوسف النصيري الذي وقع على الهدفين مبكراً في الدقيقتين 11 و23.</p>
+          <p>وفي مواجهة أخرى ضمن الجولة ذاتها، خرج الهلال بانتصار صعب ومهم أمام أبها بنتيجة 1-0 ليحافظ على نسق المنافسة المشتعل في القمة.</p>
+        </article>
+
+        <article id="article-t34" class="card" data-cat="ترند روشن">
+          <span class="badge">متابعة حية • 18 ديسمبر 2026</span>
+          <h1>صدام الخليج والدرعية: معركة توازن القوى في ختام مباريات الجمعة</h1>
+          <div class="meta"><span>الكاتب: <strong>فادي الحربي</strong></span><span>3 دقائق</span></div>
+          <p>تكتمل ملامح الجولة السادسة عشرة من دوري روشن السعودي بمواجهة الخليج والدرعية، في لقاء يبحث فيه الطرفان عن استغلال تعثر المنافسين المباشرين وتحسين الموقع في جدول الترتيب.</p>
+        </article>
+
+        <article id="article-t33" class="card" data-cat="ترند">
+          <span class="badge">الكرة الإسبانية • 18 ديسمبر 2026</span>
+          <h1>قرعة كأس ملك إسبانيا 2026–2027: طريق مفتوح لريال مدريد وبرشلونة نحو ربع النهائي</h1>
+          <div class="meta"><span>الكاتب: <strong>فادي الحربي</strong></span><span>4 دقائق</span></div>
+          <p>أسفرت قرعة دور الـ 16 من بطولة كأس ملك إسبانيا لموسم 2026–2027 عن مواجهات في المتناول نسبياً لقطبي الكرة الإسبانية ريال مدريد وبرشلونة، ما يفتح الباب أمام كلاسيكو محتمل في الأدوار المتقدمة.</p>
+        </article>
+
+        <article id="article-t32" class="card" data-cat="ترند">
+          <span class="badge">نجوم العالم • ديسمبر 2026</span>
+          <h1>ظاهرة 2026: كيف يواصل كريستيانو رونالدو تصدّر المشهد العالمي داخل وخارج الملعب؟</h1>
+          <div class="meta"><span>الكاتب: <strong>فادي الحربي</strong></span><span>4 دقائق</span></div>
+          <p>مع اقتراب عام 2026 من نهايته، لا يكتفي كريستيانو رونالدو بأرقامه التهديفية مع النصر، بل يواصل تصدر قوائم البحث والتفاعل الجماهيري كأكثر الشخصيات الرياضية تأثيراً وانتشاراً حول العالم.</p>
+        </article>
+
+        <article id="article-t31" class="card" data-cat="ألعاب">
+          <span class="badge">ترند الألعاب • ديسمبر 2026</span>
+          <h1>خريطة ألعاب ديسمبر 2026: من الإطلاق المجاني لـ Path of Exile 2 إلى عودة Rayman</h1>
+          <div class="meta"><span>الكاتب: <strong>فادي الحربي</strong></span><span>4 دقائق</span></div>
+          <p>يشهد شهر ديسمبر 2026 زخماً استثنائياً للاعبي البي سي والكونسول، يتقدمه الإطلاق الكامل والمجاني للعبة Path of Exile 2، وعودة Rayman Legends Retold بمحتوى مطوّر، إلى جانب توسعة Frostpunk 2: The Surge.</p>
+          <ul class="styled-list">
+            <li><strong>تنوّع المنصات:</strong> حضور قوي لإصدارات Nintendo Switch 2 مثل Monster Hunter Wilds وPikmin 4.</li>
+            <li><strong>تقييمات مرتفعة:</strong> إشادات واسعة بتجربة Grand Theft Auto VI التي خطفت أنظار اللاعبين في ختام العام.</li>
+          </ul>
+        </article>
+
+        <article id="article-t30" class="card" data-cat="ألعاب">
+          <span class="badge">ألعاب الرياضة • ديسمبر 2026</span>
+          <h1>أساطير البريميرليغ يعودون في EA SPORTS FC 27 بأكثر من 50 نجماً تاريخياً</h1>
+          <div class="meta"><span>الكاتب: <strong>فادي الحربي</strong></span><span>3 دقائق</span></div>
+          <p>أضافت EA SPORTS FC 27 دفعة ضخمة من نجوم العصر الذهبي للدوري الإنجليزي الممتاز، ما يمنح عشاق أطوار بناء التشكيلات خيارات كلاسيكية تعيد ذكريات البطولات الكبرى.</p>
+        </article>
+
+        <article id="article-t29" class="card" data-cat="ألعاب">
+          <span class="badge">مجتمع اللاعبين • ديسمبر 2026</span>
+          <h1>تفاصيل مثيرة في عالم GTA 6: لماذا يتحدث الجميع عن واقعية التفاصيل الصغيرة؟</h1>
+          <div class="meta"><span>الكاتب: <strong>فادي الحربي</strong></span><span>4 دقائق</span></div>
+          <p>لم تعد الضجة حول GTA 6 مقتصرة على مساحة الخريطة فقط، بل امتدت إلى تفاعل الشخصيات غير القابلة للعب وتفاصيل الإنجازات التي تفرض على اللاعبين الانتباه لكل خطوة داخل اللعبة.</p>
+        </article>
+
+        <article id="article-t28" class="card" data-cat="ألعاب">
+          <span class="badge">أجهزة 2026 • ديسمبر 2026</span>
+          <h1>سماعات Nothing Ear (note): عندما تتحول علبة السماعة إلى مساعد ذكاء اصطناعي</h1>
+          <div class="meta"><span>الكاتب: <strong>فادي الحربي</strong></span><span>4 دقائق</span></div>
+          <p>ابتكرت شركة Nothing مفهوماً جديداً في سماعات Ear (note) عبر تزويد العلبة المعدنية بزر تسجيل مخصص يلتقط الاجتماعات والملاحظات الصوتية ويحوّلها تلقائياً إلى ملخصات نصية ذكية.</p>
+        </article>
+
+        <article id="article-t27" class="card" data-cat="ألعاب">
+          <span class="badge">تصوير وتقنية • ديسمبر 2026</span>
+          <h1>كاميرا Insta360 Ace Pro 3: عدسات قابلة للتبديل وفتحة متغيرة في كاميرا حركة!</h1>
+          <div class="meta"><span>الكاتب: <strong>فادي الحربي</strong></span><span>4 دقائق</span></div>
+          <p>تكسر Insta360 قواعد كاميرات الحركة التقليدية في Ace Pro 3 بإضافة فتحة عدسة متغيرة لعزل الخلفية والتحكم بالإضاءة، مع بطارية أكبر بسعة 2250 مللي أمبير وشراكة مستمرة مع لايكا.</p>
+        </article>
+
+        <article id="article-t26" class="card" data-cat="تحليل">
+          <span class="badge">تحليل تكتيكي • ديسمبر 2026</span>
+          <h1>متى يغيّر المدرب خطته من 4-2-3-1 إلى 4-3-3 وسط الموسم؟</h1>
+          <div class="meta"><span>الكاتب: <strong>فادي الحربي</strong></span><span>4 دقائق</span></div>
+          <p>التحول من 4-2-3-1 إلى 4-3-3 يمنح الفريق زيادة عددية في وسط الملعب ويحرر الأجنحة للضغط العالي، لكنه يتطلب أظهرة بلياقة بدنية عالية لتغطية المساحات خلفهم.</p>
+        </article>
+
+        <article id="article-t25" class="card" data-cat="تحليل">
+          <span class="badge">لياقة وأداء • ديسمبر 2026</span>
+          <h1>كيف يحافظ لاعب كرة القدم على سرعته الانفجارية خلال فترات توقف الدوري؟</h1>
+          <div class="meta"><span>الكاتب: <strong>فادي الحربي</strong></span><span>4 دقائق</span></div>
+          <p>التوقف القصير لا يعني التوقف الكامل؛ تمارين الانطلاق السريع لمسافات 10–20 متراً مع تمارين المرونة والاستشفاء تمنع هبوط النسق البدني عند عودة المباريات.</p>
+        </article>
+
+        <article id="article-t24" class="card" data-cat="تحليل">
+          <span class="badge">تطوير الويب • ديسمبر 2026</span>
+          <h1>5 أخطاء شائعة تبطئ موقعك على Netlify وكيف تتجنبها في دقائق</h1>
+          <div class="meta"><span>الكاتب: <strong>فادي الحربي</strong></span><span>3 دقائق</span></div>
+          <p>استخدام الصور غير المضغوطة، وتكرار أكواد CSS، وإهمال التخزين المحلي للبيانات البسيطة هي أبرز أسباب بطء التصفح؛ بينما يمنحك الكود النظيف سرعة تحميل فورية على الجوال.</p>
+        </article>
+
+        <article id="article-t23" class="card" data-cat="تحليل">
+          <span class="badge">صناعة المحتوى • ديسمبر 2026</span>
+          <h1>فن كتابة العنوان الرياضي: كيف تجذب القارئ دون مبالغة أو تضليل؟</h1>
+          <div class="meta"><span>الكاتب: <strong>فادي الحربي</strong></span><span>3 دقائق</span></div>
+          <p>العنوان الناجح يجمع بين المعلومة الدقيقة وزاوية التحليل الواضحة، مثل ربط نتيجة المباراة بتأثيرها المباشر على جدول الترتيب أو خطة المدرب.</p>
+        </article>
+
+        <article id="article-t22" class="card" data-cat="تحليل">
+          <span class="badge">تنظيم الوقت • ديسمبر 2026</span>
+          <h1>كيف توازن بين الدراسة والرياضة وإدارة مشروعك الرقمي في يوم واحد؟</h1>
+          <div class="meta"><span>الكاتب: <strong>فادي الحربي</strong></span><span>3 دقائق</span></div>
+          <p>تخصيص ساعة ثابتة للمحتوى بعد إنهاء المهام الدراسية الأساسية، والاعتماد على قوالب جاهزة للنشر، يحول موقعك إلى مشروع مستمر بدون ضغط.</p>
+        </article>
+
+        <!-- الأرشيف السابق -->
+        <article id="article-t21" class="card" data-cat="ترند روشن">
+          <span class="badge">ترند روشن • 18 ديسمبر 2026</span>
+          <h1>الجولة 16 من دوري روشن: صدامات الجمعة ترفع حرارة الترتيب قبل التوقف</h1>
+          <div class="meta"><span>الكاتب: <strong>فادي الحربي</strong></span><span>4 دقائق</span></div>
+          <p>تتواصل إثارة الجولة 16 من الدوري السعودي للمحترفين 2026–27 اليوم الجمعة بمواجهتين تشدان الأنظار: الخليج أمام الدرعية، والتعاون أمام الفيصلي، وسط متابعة لنتائج الأيام الماضية التي أشعلت سباق النقاط.</p>
+          <ul class="styled-list">
+            <li><strong>قوة الحسم:</strong> الفرق التي تحافظ على تركيزها في آخر 20 دقيقة تحصد النقاط الأصعب.</li>
+            <li><strong>العمق الفني:</strong> المداورة بين العناصر الأساسية والبدلاء تصنع الفارق في الجولات المتلاحقة.</li>
+          </ul>
+        </article>
+
+        <article id="article-t20" class="card" data-cat="ترند تحليل">
+          <span class="badge">البوندسليغا • 18 ديسمبر 2026</span>
+          <h1>سهرة أليانز أرينا: بايرن ميونخ وفيردر بريمن في ختام عام 2026</h1>
+          <div class="meta"><span>الكاتب: <strong>فادي الحربي</strong></span><span>4 دقائق</span></div>
+          <p>يستقبل بايرن ميونخ ضيفه فيردر بريمن في الجولة 14 من الدوري الألماني على ملعب أليانز أرينا في آخر اختبار قبل العطلة الشتوية، مع تركيز إعلامي على فاعلية مايكل أوليسه في صناعة الخطورة واللمسة الأخيرة.</p>
+        </article>
+
+        <article id="article-t19" class="card" data-cat="ألعاب">
+          <span class="badge">الرياضات الإلكترونية • ديسمبر 2026</span>
+          <h1>الرياضات الإلكترونية في 2026: الاستدامة المالية والبث المشترك يقودان المشهد</h1>
+          <div class="meta"><span>الكاتب: <strong>فادي الحربي</strong></span><span>4 دقائق</span></div>
+          <p>لم يعد المشهد التنافسي في الألعاب معتمداً على التوسع العشوائي فقط؛ إذ تتجه المنظمات والبطولات نحو نماذج أكثر استدامة، بالتوازي مع نمو البث المشترك وتفاعل الجماهير حول البطولات الكبرى.</p>
+        </article>
+
+        <article id="article-t18" class="card" data-cat="ألعاب">
+          <span class="badge">تقنية وذكاء اصطناعي • ديسمبر 2026</span>
+          <h1>موجة الذكاء الاصطناعي الصوتي: كيف تغيّر أدوات الكتابة والعمل اليومي؟</h1>
+          <div class="meta"><span>الكاتب: <strong>فادي الحربي</strong></span><span>3 دقائق</span></div>
+          <p>تشهد أدوات الذكاء الاصطناعي في ديسمبر 2026 تحولاً سريعاً نحو الإملاء الفوري، والترجمة الحية، وتنفيذ المهام داخل التطبيقات دون تعطيل مسار العمل.</p>
+        </article>
+
+        <article id="article-t17" class="card" data-cat="تحليل">
+          <span class="badge">صناعة المحتوى • ديسمبر 2026</span>
+          <h1>كيف تبني موقعاً رياضياً سريعاً على Netlify وتحافظ على أرشيفك بدون فوضى؟</h1>
+          <div class="meta"><span>الكاتب: <strong>فادي الحربي</strong></span><span>3 دقائق</span></div>
+          <p>السر في التنظيم: هوية ثابتة للمقالات (`id` واضح)، فلاتر بحث سريعة، ونسخة احتياطية مرتبة تضمن أن يجد الزائر ما يبحث عنه في ثوانٍ.</p>
+        </article>
+
+        <article id="article-t16" class="card" data-cat="ترند روشن">
+          <span class="badge">ترند اليوم • 18 ديسمبر 2026</span>
+          <h1>سباق الهدافين يشتعل في دوري روشن وقمة بايرن ميونخ تتصدر سهرات الجمعة الكروية</h1>
+          <div class="meta"><span>الكاتب: <strong>فادي الحربي</strong></span><span>4 دقائق</span></div>
+          <p>تتجه أنظار الجماهير الرياضية اليوم الجمعة 18 ديسمبر 2026 نحو جولة حافلة بالمواجهات القوية محلياً وأوروبياً، حيث تتواصل منافسات الجولة 16 من دوري روشن السعودي بمواجهتين بارزتين تجمعان الخليج مع الدرعية والتعاون مع الفيصلي.</p>
+          <p>وعلى الصعيد الأوروبي، تتصدر مواجهة بايرن ميونخ وضيفه فيردر بريمن في الجولة 14 من الدوري الألماني على ملعب أليانز أرينا سهرات الجمعة الكروية.</p>
+          <ul class="styled-list">
+            <li><strong>دوري روشن:</strong> صراع النقاط وتحسين المراكز في الجولة 16.</li>
+            <li><strong>البوندسليغا:</strong> حسابات فنية دقيقة لتعويض الغيابات واستعادة التوازن.</li>
+          </ul>
+        </article>
+
+        <article id="article-t01" class="card" data-cat="ترند روشن">
+          <span class="badge">ترند روشن • ديسمبر 2026</span>
+          <h1>النصر يعتلي القمة برباعية في شباك الفيحاء ورونالدو يرفع غلته التهديفية</h1>
+          <div class="meta"><span>الكاتب: <strong>فادي الحربي</strong></span><span>3 دقائق</span></div>
+          <p>حسم النصر مواجهة الفيحاء 4-2 ليرتقي إلى الصدارة بـ40 نقطة وسط تألق لافت وثنائية حاسمة لكريستيانو رونالدو في الشوط الثاني.</p>
+        </article>
+
+        <article id="article-t02" class="card" data-cat="ترند روشن">
+          <span class="badge">ترند الجولات • ديسمبر 2026</span>
+          <h1>جنون الجولات في دوري روشن: رباعية الشباب أمام نيوم وريمونتادا الخلود القاتلة</h1>
+          <div class="meta"><span>الكاتب: <strong>فادي الحربي</strong></span><span>3 دقائق</span></div>
+          <p>قلب الشباب تأخره إلى فوز 4-2 على نيوم، وخطف الخلود انتصاراً درامياً في اللحظات الأخيرة أمام الفتح.</p>
+        </article>
+
+        <article id="article-t03" class="card" data-cat="ترند">
+          <span class="badge">ترند البحث • 2026</span>
+          <h1>لماذا تصدرت الرياضة والذكاء الاصطناعي اهتمامات البحث في المنطقة عام 2026؟</h1>
+          <div class="meta"><span>الكاتب: <strong>فادي الحربي</strong></span><span>4 دقائق</span></div>
+          <p>تحول واضح نحو البطولات الكبرى وأدوات الذكاء الاصطناعي لتلخيص الأخبار ومقارنة البيانات بسرعة.</p>
+        </article>
+
+        <article id="article-t04" class="card" data-cat="ألعاب">
+          <span class="badge">ترند الألعاب • ديسمبر 2026</span>
+          <h1>أبرز ألعاب ديسمبر 2026: إطلاقات جديدة وتحديثات تشعل مجتمع اللاعبين</h1>
+          <div class="meta"><span>الكاتب: <strong>فادي الحربي</strong></span><span>4 دقائق</span></div>
+          <p>إصدارات وتحديثات كبرى تمنح اللاعبين خيارات متنوعة في ختام العام.</p>
+        </article>
+
+        <article id="article-t05" class="card" data-cat="ألعاب">
+          <span class="badge">ترند التقنية • ديسمبر 2026</span>
+          <h1>أجهزة وتقنيات ديسمبر 2026: كاميرات الحركة وسماعات الذكاء الاصطناعي</h1>
+          <div class="meta"><span>الكاتب: <strong>فادي الحربي</strong></span><span>3 دقائق</span></div>
+          <p>تركيز متزايد على ثبات التصوير والمعالجة الفورية وتكامل المساعدات الذكية.</p>
+        </article>
+
+        <article id="article-t06" class="card" data-cat="تحليل">
+          <span class="badge">ترند الأسواق • ديسمبر 2026</span>
+          <h1>كيف تقرأ حركة الأسهم والأسواق وقت الأخبار السريعة؟</h1>
+          <div class="meta"><span>الكاتب: <strong>فادي الحربي</strong></span><span>4 دقائق</span></div>
+          <p>الانضباط وإدارة المخاطر أهم من الانجراف خلف العناوين اللحظية.</p>
+        </article>
+
+        <article id="article-t07" class="card" data-cat="تحليل">
+          <span class="badge">ترند اللياقة • ديسمبر 2026</span>
+          <h1>السرعة والرشاقة في كرة القدم: كيف تبني لياقة حقيقية بدون إرهاق؟</h1>
+          <div class="meta"><span>الكاتب: <strong>فادي الحربي</strong></span><span>4 دقائق</span></div>
+          <p>الانطلاق الأولي وتغيير الاتجاه مع موازنة التمرين بالاستشفاء والنوم.</p>
+        </article>
+
+        <article id="article-t08" class="card" data-cat="تحليل">
+          <span class="badge">ترند التغذية • ديسمبر 2026</span>
+          <h1>التغذية الذكية للرياضي: كيف تضبط وجباتك حسب هدفك والوزن؟</h1>
+          <div class="meta"><span>الكاتب: <strong>فادي الحربي</strong></span><span>3 دقائق</span></div>
+          <p>تنظيم السعرات والبروتين والكربوهيدرات حول أوقات التمرين مع الترطيب المستمر.</p>
+        </article>
+
+        <article id="article-t09" class="card" data-cat="تحليل">
+          <span class="badge">صناعة المحتوى • 2026</span>
+          <h1>لماذا تنجح المواقع الصغيرة المتخصصة أكثر من المواقع العشوائية؟</h1>
+          <div class="meta"><span>الكاتب: <strong>فادي الحربي</strong></span><span>4 دقائق</span></div>
+          <p>الهوية الواضحة والربط الداخلي يرفعان قيمة الموقع وبقاء الزائر.</p>
+        </article>
+
+        <article id="article-t10" class="card" data-cat="ترند">
+          <span class="badge">ترند الكؤوس • ديسمبر 2026</span>
+          <h1>أجواء الكؤوس والبطولات المفتوحة: لماذا ترفع الإثارة سقف المنافسة؟</h1>
+          <div class="meta"><span>الكاتب: <strong>فادي الحربي</strong></span><span>3 دقائق</span></div>
+          <p>تفاصيل صغيرة وعمق القائمة يصنعان الفارق في اللحظات الحاسمة.</p>
+        </article>
+
+        <article id="article-t11" class="card" data-cat="تحليل">
+          <span class="badge">ترند التكتيك • 2026</span>
+          <h1>كيف تقرأ مباراة كرة القدم بعين محلل دون تعقيد؟</h1>
+          <div class="meta"><span>الكاتب: <strong>فادي الحربي</strong></span><span>4 دقائق</span></div>
+          <p>راقب المساحات خلف الظهيرين، خروج الكرة من الخلف، وإدارة الإيقاع.</p>
+        </article>
+
+        <article id="article-t12" class="card" data-cat="ترند">
+          <span class="badge">الانتقالات • شتاء 2027</span>
+          <h1>ملف الانتقالات الشتوية: متى تكون الصفقة مكسباً حقيقياً للنادي؟</h1>
+          <div class="meta"><span>الكاتب: <strong>فادي الحربي</strong></span><span>3 دقائق</span></div>
+          <p>سد الفجوة الفنية والجاهزية البدنية هما معيار النجاح الحقيقي.</p>
+        </article>
+
+        <article id="article-t13" class="card" data-cat="تحليل">
+          <span class="badge">الإنتاجية • 2026</span>
+          <h1>كيف تجمع بين الدراسة والاهتمامات الجانبية بدون ضغط مستمر؟</h1>
+          <div class="meta"><span>الكاتب: <strong>فادي الحربي</strong></span><span>3 دقائق</span></div>
+          <p>فترات تركيز قصيرة واضحة وفصل أوقات الراحة يحميان من الإرهاق.</p>
+        </article>
+
+        <article id="article-t14" class="card" data-cat="ألعاب">
+          <span class="badge">الإبداع • 2026</span>
+          <h1>التصميم البصري والهوية الرقمية: كيف يلفت بصرك أول انطباع؟</h1>
+          <div class="meta"><span>الكاتب: <strong>فادي الحربي</strong></span><span>3 دقائق</span></div>
+          <p>تناسق الألوان والخطوط والاتساق بين الصفحات يصنعان الانطباع الأول.</p>
+        </article>
+
+        <article id="article-t15" class="card" data-cat="ترند">
+          <span class="badge">ختام العام • ديسمبر 2026</span>
+          <h1>ماذا ينتظر المتابعون في الأسابيع الأخيرة من عام 2026؟</h1>
+          <div class="meta"><span>الكاتب: <strong>فادي الحربي</strong></span><span>3 دقائق</span></div>
+          <p>حسم القمة وتحضير ملفات الشتاء يرفعان حرارة المتابعة.</p>
+        </article>
+
+        <article id="article-trend" class="card" data-cat="ترند روشن">
+          <span class="badge">ترند الملاعب • ديسمبر 2026</span>
+          <h1>ترند الملاعب في ديسمبر 2026: رونالدو على أعتاب الهدف 1000، تتويج باريس، ومستجدات الأندية</h1>
+          <div class="meta"><span>الكاتب: <strong>فادي الحربي</strong></span><span>5 دقائق</span></div>
+          <p>متابعة لسباق الأهداف التاريخي، تتويج باريس سان جيرمان بالإنتركونتيننتال، ومستجدات الدوري الألماني والإسباني.</p>
+        </article>
+
+        <article id="article-harvest" class="card" data-cat="تحليل روشن">
+          <span class="badge">تحليلات رياضية</span>
+          <h1>حصاد كرة القدم في نوفمبر وديسمبر 2026: صراع القمة في دوري روشن ومفاجآت دوري الأبطال</h1>
+          <div class="meta"><span>الكاتب: <strong>فادي الحربي</strong></span><span>4 دقائق</span></div>
+          <p>تقارب النقاط في دوري روشن ونتائج الجولتين الخامسة والسادسة من دوري أبطال أوروبا.</p>
+        </article>
+
+        <article id="article-olise" class="card" data-cat="تحليل">
+          <span class="badge">تحليل اللاعبين</span>
+          <h1>مايكل أوليسه: كيف تحوّل إلى ركيزة هجومية حاسمة مع بايرن ميونخ ومنتخب فرنسا؟</h1>
+          <div class="meta"><span>الكاتب: <strong>فادي الحربي</strong></span><span>5 دقائق</span></div>
+          <p>قراءة فنية ورقمية في مسيرة مايكل أوليسه مع بايرن ميونخ ومنتخب فرنسا حتى ديسمبر 2026.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- الأرشيف الشبكي -->
+    <section id="articles" class="page-section">
+      <div class="card">
+        <h1 data-i18n="archiveTitle">أرشيف المقالات</h1>
+        <div class="grid-archive" id="archiveGrid"></div>
+      </div>
+    </section>
+
+    <!-- قوالب المقالات -->
+    <section id="templates" class="page-section">
+      <div class="card">
+        <h1 data-i18n="tplTitle">قوالب جاهزة لإضافة المقالات</h1>
+        <p style="color:var(--muted)" data-i18n="tplHint">انسخ القالب المناسب، غيّر الـ id والعنوان، وألصقه أعلى #articlesStream.</p>
+
+        <h2 data-i18n="tplNewsTitle">1. قالب خبر / ترند سريع</h2>
+        <button class="btn" data-i18n="copyNews" onclick="copyTpl('tplNews')">نسخ قالب الخبر</button>
+        <pre class="tpl" id="tplNews">&lt;article id="article-t54" class="card" data-cat="ترند روشن"&gt;
+  &lt;span class="badge"&gt;ترند اليوم • ديسمبر 2026&lt;/span&gt;
+  &lt;h1&gt;عنوان الخبر هنا&lt;/h1&gt;
+  &lt;div class="meta"&gt;&lt;span&gt;الكاتب: &lt;strong&gt;فادي الحربي&lt;/strong&gt;&lt;/span&gt;&lt;span&gt;3 دقائق&lt;/span&gt;&lt;/div&gt;
+  &lt;p&gt;ملخص الحدث وأهم نقطة فيه.&lt;/p&gt;
+&lt;/article&gt;</pre>
+
+        <h2 data-i18n="tplAnalysisTitle">2. قالب تحليل معمّق / لاعب</h2>
+        <button class="btn" data-i18n="copyAnalysis" onclick="copyTpl('tplAnalysis')">نسخ قالب التحليل</button>
+        <pre class="tpl" id="tplAnalysis">&lt;article id="article-player" class="card" data-cat="تحليل"&gt;
+  &lt;span class="badge"&gt;تحليل فني&lt;/span&gt;
+  &lt;h1&gt;عنوان التحليل هنا&lt;/h1&gt;
+  &lt;div class="meta"&gt;&lt;span&gt;الكاتب: &lt;strong&gt;فادي الحربي&lt;/strong&gt;&lt;/span&gt;&lt;span&gt;5 دقائق&lt;/span&gt;&lt;/div&gt;
+  &lt;p&gt;مقدمة فنية عن اللاعب أو الفريق.&lt;/p&gt;
+  &lt;ul class="styled-list"&gt;
+    &lt;li&gt;&lt;strong&gt;نقطة 1:&lt;/strong&gt; شرح مختصر.&lt;/li&gt;
+    &lt;li&gt;&lt;strong&gt;نقطة 2:&lt;/strong&gt; شرح مختصر.&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/article&gt;</pre>
+      </div>
+    </section>
+
+    <section id="about" class="page-section">
+      <div class="card">
+        <h1 data-i18n="aboutTitle">من نحن</h1>
+        <p data-i18n="aboutText">مساحة فادي منصة تحليلات ومقالات رياضية ومعرفية بقلم فادي الحربي.</p>
+      </div>
+    </section>
+
+    <section id="privacy" class="page-section">
+      <div class="card">
+        <h1 data-i18n="privacyTitle">سياسة الخصوصية</h1>
+        <p data-i18n="privacyText">نحترم خصوصية الزوار وتُستخدم ملفات تعريف الارتباط لتحسين التجربة وعرض الإعلانات وفق سياسات Google AdSense.</p>
+      </div>
+    </section>
+
+    <section id="contact" class="page-section">
+      <div class="card">
+        <h1 data-i18n="contactTitle">اتصل بنا</h1>
+        <form onsubmit="event.preventDefault(); alert(currentLang === 'ar' ? 'تم إرسال رسالتك بنجاح.' : 'Your message has been sent.'); this.reset();">
+          <p><input id="cName" required placeholder="الاسم الكامل" style="width:100%;padding:.8rem;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);color:var(--ink)"></p><br>
+          <p><input id="cEmail" required type="email" placeholder="البريد الإلكتروني" style="width:100%;padding:.8rem;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);color:var(--ink)"></p><br>
+          <p><textarea id="cMsg" required rows="4" placeholder="رسالتك..." style="width:100%;padding:.8rem;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);color:var(--ink)"></textarea></p><br>
+          <button class="btn" type="submit" data-i18n="sendBtn">إرسال</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <aside>
+    <div class="widget" style="text-align:center">
+      <div class="avatar">ف</div>
+      <h3 data-i18n="authorName">فادي الحربي</h3>
+      <p style="color:var(--muted);font-size:.9rem" data-i18n="authorBio">مؤسس مساحة فادي — تحليلات رياضية ومحتوى رقمي.</p>
+    </div>
+    <div class="widget">
+      <h3 style="margin-bottom:.7rem" data-i18n="statsTitle">إحصائيات سريعة</h3>
+      <p id="articleCount" style="color:var(--muted);font-size:.92rem"></p>
+    </div>
+  </aside>
+</div>
+
+<!-- نافذة القراءة المريحة -->
+<div class="reader-backdrop" id="readerBackdrop" onclick="if(event.target===this)closeReader()">
+  <div class="reader-box">
+    <div class="reader-top">
+      <button class="btn btn-ghost" onclick="copyShareLink()">نسخ رابط المقال</button>
+      <button class="btn" onclick="closeReader()">إغلاق</button>
+    </div>
+    <div id="readerContent"></div>
+  </div>
+</div>
+
+<div class="mobile-nav">
+  <button onclick="navigate('home')">الرئيسية</button>
+  <button onclick="navigate('articles')">المقالات</button>
+  <button onclick="navigate('templates')">القوالب</button>
+  <button onclick="toggleLang()">EN</button>
+  <button onclick="toggleTheme()">الوضع</button>
+</div>
+
+<footer>
+  <p data-i18n="footerText">جميع الحقوق محفوظة © 2026 مساحة فادي</p>
+</footer>
+
+<script>
+const i18n = {
+  ar: {
+    dir: 'rtl', lang: 'ar', btn: 'EN',
+    title: 'مساحة فادي | مقالات وتحليلات شاملة',
+    brand: 'مساحة <span>فادي</span>',
+    nav: ['الرئيسية', 'المقالات', 'قوالب المقالات', 'من نحن', 'الخصوصية', 'اتصل بنا'],
+    mobileNav: ['الرئيسية', 'المقالات', 'القوالب', 'EN', 'الوضع'],
+    search: 'ابحث عن مقال أو لاعب أو بطولة...',
+    theme: 'ليلي / نهاري',
+    featuredBadge: 'الأحدث • 25 ديسمبر 2026',
+    featuredTitle: '«النقاط الحمراء الصغيرة» تحت عدسة جيمس ويب: هل اقتربنا من حل لغز الثقوب السوداء العملاقة؟',
+    featuredDesc: 'جولة عالمية خارج كرة القدم: رصد كوني مبكر، صور تلسكوب رومان، فوياجر 1، وأمن الكم في ختام 2026.',
+    openReader: 'افتح في وضع القراءة',
+    readBtn: 'قراءة',
+    archiveTitle: 'أرشيف المقالات',
+    tplTitle: 'قوالب جاهزة لإضافة المقالات',
+    tplHint: 'انسخ القالب المناسب، غيّر الـ id والعنوان، وألصقه أعلى #articlesStream.',
+    tplNewsTitle: '1. قالب خبر / ترند سريع',
+    tplAnalysisTitle: '2. قالب تحليل معمّق / لاعب',
+    copyNews: 'نسخ قالب الخبر',
+    copyAnalysis: 'نسخ قالب التحليل',
+    aboutTitle: 'من نحن',
+    aboutText: 'مساحة فادي منصة تحليلات ومقالات رياضية ومعرفية بقلم فادي الحربي.',
+    privacyTitle: 'سياسة الخصوصية',
+    privacyText: 'نحترم خصوصية الزوار وتُستخدم ملفات تعريف الارتباط لتحسين التجربة وعرض الإعلانات وفق سياسات Google AdSense.',
+    contactTitle: 'اتصل بنا',
+    cName: 'الاسم الكامل', cEmail: 'البريد الإلكتروني', cMsg: 'رسالتك...', sendBtn: 'إرسال',
+    authorName: 'فادي الحربي',
+    authorBio: 'مؤسس مساحة فادي — تحليلات رياضية ومحتوى رقمي.',
+    statsTitle: 'إحصائيات سريعة',
+    statsFmt: (v, t) => `المقالات الظاهرة: ${v} من أصل ${t}`,
+    copyLink: 'نسخ رابط المقال', close: 'إغلاق',
+    copiedLink: 'تم نسخ رابط المقال.', copiedTpl: 'تم نسخ القالب.',
+    footerText: 'جميع الحقوق محفوظة © 2026 مساحة فادي'
+  },
+  en: {
+    dir: 'ltr', lang: 'en', btn: 'AR',
+    title: "Fadi's Space | Articles & Analysis",
+    brand: "Fadi's <span>Space</span>",
+    nav: ['Home', 'Articles', 'Templates', 'About', 'Privacy', 'Contact'],
+    mobileNav: ['Home', 'Articles', 'Templates', 'AR', 'Theme'],
+    search: 'Search articles, players, or leagues...',
+    theme: 'Dark / Light',
+    featuredBadge: 'Latest • Dec 25, 2026',
+    featuredTitle: 'Little Red Dots Under JWST: Closer to Solving Supermassive Black Holes?',
+    featuredDesc: 'Global trends beyond football: early-universe imaging, Roman Space Telescope, Voyager 1, and quantum security.',
+    openReader: 'Open in Reader Mode',
+    readBtn: 'Read',
+    archiveTitle: 'Articles Archive',
+    tplTitle: 'Ready Article Templates',
+    tplHint: 'Copy a template, update the id and title, and paste it at the top of #articlesStream.',
+    tplNewsTitle: '1. Quick News / Trend Template',
+    tplAnalysisTitle: '2. Deep Analysis / Player Template',
+    copyNews: 'Copy News Template',
+    copyAnalysis: 'Copy Analysis Template',
+    aboutTitle: 'About',
+    aboutText: "Fadi's Space is a sports and knowledge editorial platform by Fadi Alharbi.",
+    privacyTitle: 'Privacy Policy',
+    privacyText: 'We respect visitor privacy; cookies are used to improve experience and serve ads per Google AdSense policies.',
+    contactTitle: 'Contact Us',
+    cName: 'Full Name', cEmail: 'Email Address', cMsg: 'Your message...', sendBtn: 'Send',
+    authorName: 'Fadi Alharbi',
+    authorBio: "Founder of Fadi's Space — sports analysis & digital content.",
+    statsTitle: 'Quick Stats',
+    statsFmt: (v, t) => `Showing ${v} of ${t} articles`,
+    copyLink: 'Copy Article Link', close: 'Close',
+    copiedLink: 'Article link copied.', copiedTpl: 'Template copied.',
+    footerText: "© 2026 Fadi's Space. All rights reserved."
+  }
+};
+
+let activeCat = 'all';
+let currentReaderId = '';
+let currentLang = localStorage.getItem('fadi_lang') || 'ar';
+
+function applyLang(lang) {
+  currentLang = lang;
+  localStorage.setItem('fadi_lang', lang);
+  const t = i18n[lang];
+
+  document.documentElement.lang = t.lang;
+  document.documentElement.dir = t.dir;
+  document.title = t.title;
+
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.dataset.i18n;
+    if (key === 'brand') el.innerHTML = t.brand;
+    else if (t[key]) el.textContent = t[key];
+  });
+
+  document.querySelectorAll('header nav button:not(.lang-btn):not(.theme-btn)').forEach((b, i) => {
+    if (t.nav[i]) b.textContent = t.nav[i];
+  });
+
+  const mBtns = document.querySelectorAll('.mobile-nav button');
+  t.mobileNav.forEach((txt, i) => { if (mBtns[i]) mBtns[i].textContent = txt; });
+
+  document.getElementById('searchInput').placeholder = t.search;
+  document.getElementById('langBtn').textContent = t.btn;
+  document.getElementById('themeBtn').textContent = t.theme;
+
+  document.querySelectorAll('#categoryFilters .chip').forEach(chip => {
+    chip.textContent = lang === 'ar' ? chip.dataset.ar : chip.dataset.en;
+  });
+
+  document.getElementById('cName').placeholder = t.cName;
+  document.getElementById('cEmail').placeholder = t.cEmail;
+  document.getElementById('cMsg').placeholder = t.cMsg;
+
+  const readerBtns = document.querySelectorAll('.reader-top button');
+  if (readerBtns[0]) readerBtns[0].textContent = t.copyLink;
+  if (readerBtns[1]) readerBtns[1].textContent = t.close;
+
+  buildArchive();
+  applyFilters();
+}
+
+function toggleLang() {
+  applyLang(currentLang === 'ar' ? 'en' : 'ar');
+}
+
+function navigate(id, btn) {
+  document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (btn) {
+    document.querySelectorAll('nav button:not(.lang-btn):not(.theme-btn)').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function setCategory(cat, el) {
+  activeCat = cat;
+  document.querySelectorAll('#categoryFilters .chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  applyFilters();
+}
+
+function applyFilters() {
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  const cards = [...document.querySelectorAll('#articlesStream article')];
+  let visible = 0;
+
+  cards.forEach(card => {
+    const cats = (card.dataset.cat || '').toLowerCase();
+    const text = card.innerText.toLowerCase();
+    const okCat = activeCat === 'all' || cats.includes(activeCat.toLowerCase());
+    const okText = !q || text.includes(q);
+    const show = okCat && okText;
+    card.style.display = show ? '' : 'none';
+    if (show) visible++;
+  });
+  document.getElementById('articleCount').textContent = i18n[currentLang].statsFmt(visible, cards.length);
+}
+
+function buildArchive() {
+  const grid = document.getElementById('archiveGrid');
+  const cards = [...document.querySelectorAll('#articlesStream article')];
+  const readLabel = i18n[currentLang].readBtn;
+  grid.innerHTML = cards.map(c => {
+    const badge = c.querySelector('.badge')?.textContent || 'مقال';
+    const title = c.querySelector('h1')?.textContent || '';
+    const desc = c.querySelector('p')?.textContent || '';
+    return `<div class="archive-card">
+      <div><span class="badge">${badge}</span><h3 style="margin-top:.5rem">${title}</h3><p style="margin-top:.4rem">${desc}</p></div>
+      <button class="btn" onclick="openReader('${c.id}')">${readLabel}</button>
+    </div>`;
+  }).join('');
+}
+
+function openReader(id) {
+  const src = document.getElementById(id);
+  if (!src) return;
+  currentReaderId = id;
+  document.getElementById('readerContent').innerHTML = src.innerHTML;
+  document.getElementById('readerBackdrop').classList.add('open');
+}
+
+function closeReader() {
+  document.getElementById('readerBackdrop').classList.remove('open');
+}
+
+function copyShareLink() {
+  const url = `${location.origin}${location.pathname}#${currentReaderId}`;
+  navigator.clipboard?.writeText(url);
+  alert(i18n[currentLang].copiedLink);
+}
+
+function copyTpl(id) {
+  const txt = document.getElementById(id).innerText;
+  navigator.clipboard?.writeText(txt);
+  alert(i18n[currentLang].copiedTpl);
+}
+
+function toggleTheme() {
+  document.body.classList.toggle('dark-mode');
+}
+
+window.addEventListener('scroll', () => {
+  const h = document.documentElement.scrollHeight - window.innerHeight;
+  document.getElementById('progressBar').style.width = h > 0 ? `${(scrollY / h) * 100}%` : '0%';
+});
+
+applyLang(currentLang);
+</script>
+</body>
+</html>
